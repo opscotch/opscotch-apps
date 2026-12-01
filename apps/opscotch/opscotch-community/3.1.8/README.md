@@ -6,8 +6,8 @@ It is intended to be used as a base image or copy source by other Opscotch docke
 
 ## 3.1.8
 
-- Republish from opscotch-community branch `3.1.8` tip including `s3-request` (opscotch-community#69).
-- Prior republish: apps-source#381.
+- Republish from opscotch-community branch `3.1.8` tip including `s3-request` BodyBase64 PutObject (opscotch-community#70).
+- Prior tip: `s3-request` step (opscotch-community#69); earlier republish apps-source#381.
 
 ## Release Links
 
