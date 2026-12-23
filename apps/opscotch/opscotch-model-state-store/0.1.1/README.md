@@ -1,0 +1,91 @@
+# opscotch-model-state-store
+
+## 0.1.1
+
+Repackage from main after the confidentiality-false packaging merge.
+
+## 0.1.0
+
+First public package (`confidentiality: false`, encoding v5) for the 3.1.8 agent.
+
+# Packaging and keys
+
+```json
+{
+  "deploymentId": "",
+  "remoteConfiguration": "https://github.com/opscotch/opscotch-apps/releases/download/opscotch-model-state-store-0.1.1/opscotch-model-state-store.oapp",
+  "packaging": {
+    "packageId": "opscotch-model-state-store",
+    "requiredSigners": [
+      {
+        "id": "opscotch-app"
+      },
+      {
+        "id": "opscotch-model-state-store-app"
+      },
+      {
+        "id": "opscotch-omad-1.x"
+      }
+    ]
+  },
+  "keys": [
+    {
+      "id": "opscotch-app",
+      "purpose": "sign",
+      "type": "public",
+      "keyHex": "8C9AED01FF5E6695E4464E754697F22D653A9FB35E1233627D81D91F89CF2874"
+    },
+    {
+      "id": "opscotch-model-state-store-app",
+      "purpose": "sign",
+      "type": "public",
+      "keyHex": "F62AF02C34A9614B9D78385076F389C0DC79806205EC34B5BB1E7D67AE4A3C5C"
+    },
+    {
+      "id": "opscotch-omad-1.x",
+      "purpose": "sign",
+      "type": "public",
+      "keyHex": "C97D6842EF1F9A6D474D4B42DA31E2D0F2BF182E80F9515380723E269022C42F"
+    }
+  ]
+}
+```
+
+## Release Links
+
+- Release: https://github.com/opscotch/opscotch-apps/releases/tag/opscotch-model-state-store-0.1.1
+- Docker Image: `ghcr.io/opscotch/opscotch-model-state-store:0.1.1`
+- Catalog: https://github.com/opscotch/opscotch-apps/blob/main/apps/opscotch/opscotch-model-state-store/0.1.1/README.md
+
+To use this as a docker image, here is an example Dockerfile:
+
+```Dockerfile
+FROM ghcr.io/opscotch/opscotch-model-state-store:0.1.1 AS opscotch-model-state-store
+FROM ghcr.io/opscotch/opscotch-agent:latest
+
+COPY --from=opscotch-model-state-store /apps/opscotch-model-state-store.oapp /apps/opscotch-model-state-store
+
+# your custom bootstrap
+COPY bootstrap.json /config/bootstrap.json
+```
+
+## Signing Public Keys
+
+| Key ID | Public Key |
+| --- | --- |
+| `opscotch-app` | `8C9AED01FF5E6695E4464E754697F22D653A9FB35E1233627D81D91F89CF2874` |
+| `opscotch-model-state-store-app` | `F62AF02C34A9614B9D78385076F389C0DC79806205EC34B5BB1E7D67AE4A3C5C` |
+| `opscotch-omad-1.x` | `C97D6842EF1F9A6D474D4B42DA31E2D0F2BF182E80F9515380723E269022C42F` |
+
+## Verify Artifact
+
+Download `opscotch-model-state-store.oapp`, `opscotch-model-state-store.oapp.sig`, and `opscotch-model-state-store.oapp.pem` from the release, then run:
+
+```bash
+cosign verify-blob \
+  --signature opscotch-model-state-store.oapp.sig \
+  --certificate opscotch-model-state-store.oapp.pem \
+  --certificate-identity-regexp '^https://github.com/opscotch/builder/.github/workflows/app-release.yml@refs/(heads|tags)/.+$' \
+  --certificate-oidc-issuer https://token.actions.githubusercontent.com \
+  opscotch-model-state-store.oapp
+```
