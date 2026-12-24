@@ -6,8 +6,8 @@ It is intended to be used as a base image or copy source by other Opscotch docke
 
 ## 3.1.8
 
-- Republish from opscotch-community branch `3.1.8` tip `bc62408` (bootstrap and test schema sync, opscotch-community#97).
-- Prior republish: metricbeat filesystem mapping, tip `88e714e` (opscotch-community#96).
+- Republish from opscotch-community branch `3.1.8` tip `9bd3e26` (startup orchestrator app, opscotch-community#98).
+- Prior republish: bootstrap and test schema sync, tip `bc62408` (opscotch-community#97).
 
 ## Release Links
 
